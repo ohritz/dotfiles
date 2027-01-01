@@ -1,12 +1,37 @@
 Host kodibox
-  HostName kodibox
+  HostName 192.168.50.138
   User osmc
+  IdentityFile ~/.ssh/kodi_ed25519
+  IdentitiesOnly yes
+  IdentityAgent none
 
+Host delorian
+  HostName 192.168.50.103
+  User sohan
+  IdentityFile ~/.ssh/delorian_ed25519
+  IdentitiesOnly yes
+  IdentityAgent none
+
+# D-Link ShareCenter NAS
+Host sharecenter
+  HostName 192.168.50.59
+  User sohan
+  HostKeyAlgorithms +ssh-rsa
+  PubkeyAcceptedAlgorithms +ssh-rsa
+  PreferredAuthentications password
+  PubkeyAuthentication no
+
+{{ $personalkey := index .chezmoi.config.data "personalkey" | default "agent" -}}
 Host personalgit
 	HostName github.com
 	User git
+{{- if eq $personalkey "disk" }}
+	IdentityFile ~/.ssh/personal_git
+	IdentitiesOnly yes
+{{- else }}
 	IdentityFile ~/.ssh/personal_git.pub
 	IdentitiesOnly yes
+{{- end }}
 
 Host vs-ssh.visualstudio.com
 	HostName vs-ssh.visualstudio.com
@@ -15,6 +40,13 @@ Host vs-ssh.visualstudio.com
 	IdentitiesOnly yes
 	Port 443
 
+{{ if eq $personalkey "disk" -}}
+Host github.com
+	HostName github.com
+	User git
+	IdentityFile ~/.ssh/personal_git
+	IdentitiesOnly yes
+{{- else -}}
 # Work GitHub
 Host github.com
 	# HostName ssh.github.com
@@ -22,6 +54,7 @@ Host github.com
 	IdentityFile ~/.ssh/stena_git.pub
 	IdentitiesOnly yes
     # Port 443
+{{- end }}
 
 Host 10.243.*.*
 	User ubuntu

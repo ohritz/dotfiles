@@ -29,6 +29,13 @@ install-packages.sh
 .zsh/evals/homebrew.zsh
 {{- end }}
 
+# Private keys are only written to machines with personalkey = "disk"
+{{- if ne (index .chezmoi.config.data "personalkey" | default "agent") "disk" }}
+.ssh/personal_git
+.ssh/kodi_ed25519
+.ssh/delorian_ed25519
+{{- end }}
+
 
 {{- if .chezmoi.config.data.iswsl }}
 install_msys2_packages.sh
