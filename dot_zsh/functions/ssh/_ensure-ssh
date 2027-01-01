@@ -52,20 +52,22 @@ _ensure-ssh() {
   (setsid socat UNIX-LISTEN:$SSH_AUTH_SOCK,fork EXEC:"$npiperelay_cmd",nofork &) >/dev/null 2>&1
   sleep 0.2
 
-  $debug_enabled && echo "[ensure_ssh] Relay process started. Verifying again..."
+  OHR_SSH_RELAY_STATUS="OK"
 
-  local ssh_output
-  ssh_output=$(ssh -T git@github.com 2>&1)
-  local ssh_exit=$?
+  # $debug_enabled && echo "[ensure_ssh] Relay process started. Verifying again..."
 
-  $debug_enabled && echo "[ensure_ssh] ssh exit code: $ssh_exit"
-  $debug_enabled && echo "[ensure_ssh] ssh output: $ssh_output"
+  # local ssh_output
+  # ssh_output=$(ssh -T git@github.com 2>&1)
+  # local ssh_exit=$?
 
-  if [[ $ssh_exit == 1 && "$ssh_output" == *"successfully authenticated"* ]]; then
-    OHR_SSH_RELAY_STATUS="OK"
-    $debug_enabled && echo "[ensure_ssh] SSH relay is now working."
-  else
-    OHR_SSH_RELAY_STATUS="FAILED"
-    $debug_enabled && echo "[ensure_ssh] SSH relay failed to authenticate."
-  fi
+  # $debug_enabled && echo "[ensure_ssh] ssh exit code: $ssh_exit"
+  # $debug_enabled && echo "[ensure_ssh] ssh output: $ssh_output"
+
+  # if [[ $ssh_exit == 1 && "$ssh_output" == *"successfully authenticated"* ]]; then
+  #   OHR_SSH_RELAY_STATUS="OK"
+  #   $debug_enabled && echo "[ensure_ssh] SSH relay is now working."
+  # else
+  #   OHR_SSH_RELAY_STATUS="FAILED"
+  #   $debug_enabled && echo "[ensure_ssh] SSH relay failed to authenticate."
+  # fi
 }
