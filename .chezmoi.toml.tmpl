@@ -21,8 +21,7 @@
     personalkey = {{ $personalkeyval | quote }}
 
 [diff]
-    command = "code"
-    args = ["--wait", "--diff"]
+    pager = "delta"
     exclude = ["scripts"]
 
 [git]
