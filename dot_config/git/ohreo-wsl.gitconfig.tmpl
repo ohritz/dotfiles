@@ -1,2 +1,6 @@
 [include]
   path = "{{.chezmoi.config.data.winhome}}/.config/git/ohreo-common.gitconfig"
+{{- if eq (index .chezmoi.config.data "personalkey" | default "agent") "disk" }}
+[user]
+  signingkey = ~/.ssh/personal_git
+{{- end }}
