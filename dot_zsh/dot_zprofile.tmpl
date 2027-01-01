@@ -22,6 +22,7 @@ path=(
     "/c/Users/{{ .chezmoi.config.data.winusername }}/AppData/Local/Programs/cursor/resources/app/bin"
     {{ end -}}
     {{- if or .chezmoi.config.data.iswsl .chezmoi.config.data.islinux}}
+    "${ZDOTDIR}/bin"
     "$HOME/.dotnet/tools"
     "${ASDF_DATA_DIR:-$HOME/.asdf}/shims"
     "$HOME/go/bin"
@@ -32,11 +33,27 @@ path=(
     $path
 )
 
+{{- if .chezmoi.config.data.iswsl }}
+# WSL: interop appends the Windows PATH, which carries nvm4w's Node. Windows npm
+# ships POSIX shell scripts (npm/npx, not just .cmd) and /mnt/c is mode 777, so
+# they are executable from Linux and leak into asdf's shim resolution -- leaving
+# `npm root -g` reporting C:\Users\...\AppData\Local\nvm\<ver>\node_modules while
+# `node` correctly resolves to asdf. Drop those dirs so npm stays on the Linux side.
+path=(${path:#/mnt/c/nvm4w/nodejs})
+path=(${path:#/mnt/c/Users/*/AppData/Local/nvm})
+path=(${path:#/mnt/c/Users/*/AppData/Roaming/npm})
+{{- end }}
+
 # Core editors/pagers for login shells
 export EDITOR="code"
 export SUDO_EDITOR="nano"
 export PAGER=less
 export LESS=-R
+
+{{- if .chezmoi.config.data.iswsl }}
+# WSL: open links/files in Chrome on the Windows host (see ~/bin/open-chrome)
+export BROWSER="open-chrome"
+{{- end }}
 
 # History format for all processes
 export HIST_STAMPS="dd.mm.yyyy"
