@@ -26,23 +26,23 @@ _ensure-ssh() {
   if [[ $relay_running -eq 1 ]]; then
     $debug_enabled && echo "[ensure_ssh] Verifying SSH agent relay..."
 
-    local ssh_output
-    ssh_output=$(ssh -T git@github.com 2>&1)
-    local ssh_exit=$?
+    # local ssh_output
+    # ssh_output=$(ssh -T git@github.com 2>&1)
+    # local ssh_exit=$?
 
-    $debug_enabled && echo "[ensure_ssh] ssh exit code: $ssh_exit"
-    $debug_enabled && echo "[ensure_ssh] ssh output: $ssh_output"
+    # $debug_enabled && echo "[ensure_ssh] ssh exit code: $ssh_exit"
+    # $debug_enabled && echo "[ensure_ssh] ssh output: $ssh_output"
 
-    if [[ $ssh_exit == 1 && "$ssh_output" == *"successfully authenticated"* ]]; then
-      OHR_SSH_RELAY_STATUS="OK"
-      $debug_enabled && echo "[ensure_ssh] SSH relay is working."
-      return
-    else
-      OHR_SSH_RELAY_STATUS="RESTARTING"
-      $debug_enabled && echo "[ensure_ssh] SSH relay not working. Restarting..."
-      pkill -f "$npiperelay_cmd"
-      rm -f $SSH_AUTH_SOCK
-    fi
+    # if [[ $ssh_exit == 1 && "$ssh_output" == *"successfully authenticated"* ]]; then
+    #   OHR_SSH_RELAY_STATUS="OK"
+    #   $debug_enabled && echo "[ensure_ssh] SSH relay is working."
+    #   return
+    # else
+    #   OHR_SSH_RELAY_STATUS="RESTARTING"
+    #   $debug_enabled && echo "[ensure_ssh] SSH relay not working. Restarting..."
+    #   pkill -f "$npiperelay_cmd"
+    #   rm -f $SSH_AUTH_SOCK
+    # fi
   else
     OHR_SSH_RELAY_STATUS="STARTING"
     $debug_enabled && echo "[ensure_ssh] Starting SSH relay..."
