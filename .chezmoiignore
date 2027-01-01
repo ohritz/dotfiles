@@ -34,6 +34,7 @@ install-packages.sh
 .ssh/personal_git
 .ssh/kodi_ed25519
 .ssh/delorian_ed25519
+.ssh/orion-ci-deploy
 {{- end }}
 
 
